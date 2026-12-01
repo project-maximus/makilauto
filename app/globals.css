@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   Makil Auto design tokens.
+   Accent #784421 is sampled from the supplied logo (looo.png).
+   It is the only accent on the site and stays under ~10% of any screen.
+   --------------------------------------------------------------- */
+
+:root {
+  --mk-bg: #f7f6f3;
+  --mk-surface: #ffffff;
+  --mk-surface-2: #f1efea;
+  --mk-ink: #121416;
+  --mk-muted: #62676c;
+  --mk-hairline: #e2e0da;
+  --mk-accent: #784421;
+  --mk-accent-hover: #653819;
+  --mk-accent-tint: #f3ede7;
+  --mk-on-accent: #ffffff;
+  --mk-dark-surface: #1c1f22;
+  --mk-positive: #1f7a4d;
+  --mk-caution: #8a5a12;
+  --mk-placeholder: #dedcd6;
+  --mk-placeholder-ink: #5a5f64;
+  color-scheme: light;
+}
+
+.dark {
+  --mk-bg: #121416;
+  --mk-surface: #1c1f22;
+  --mk-surface-2: #23272b;
+  --mk-ink: #f2f1ee;
+  --mk-muted: #a3a8ad;
+  --mk-hairline: #2e3338;
+  --mk-accent: #c9854b;
+  --mk-accent-hover: #dfa06a;
+  --mk-accent-tint: #241c14;
+  --mk-on-accent: #121416;
+  --mk-dark-surface: #1c1f22;
+  --mk-positive: #5ec28d;
+  --mk-caution: #d9a441;
+  --mk-placeholder: #2a2e32;
+  --mk-placeholder-ink: #9aa0a6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--mk-bg);
+  --color-surface: var(--mk-surface);
+  --color-surface-2: var(--mk-surface-2);
+  --color-ink: var(--mk-ink);
+  --color-muted: var(--mk-muted);
+  --color-hairline: var(--mk-hairline);
+  --color-accent: var(--mk-accent);
+  --color-accent-hover: var(--mk-accent-hover);
+  --color-accent-tint: var(--mk-accent-tint);
+  --color-on-accent: var(--mk-on-accent);
+  --color-dark-surface: var(--mk-dark-surface);
+  --color-positive: var(--mk-positive);
+  --color-caution: var(--mk-caution);
+  --color-placeholder: var(--mk-placeholder);
+  --color-placeholder-ink: var(--mk-placeholder-ink);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-inner: 12px;
+}
+
+@layer base {
+  * {
+    border-color: var(--mk-hairline);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--mk-bg);
+    color: var(--mk-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  /* Prices, durations and specs line up in columns. */
+  .tnum,
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mk-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--mk-accent);
+    color: var(--mk-on-accent);
+  }
+}
+
+@layer components {
+  /* Small uppercase label that sits above a heading, drawing-style. */
+  .mk-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.38;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mk-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The one decorative device: a thin measurement rule with ticks. */
+  .mk-rule {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    background: var(--mk-hairline);
+  }
+  .mk-rule::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 6px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--mk-hairline) 0 1px,
+      transparent 1px 48px
+    );
+  }
+
+  /* Underline that grows from the left on hover and on keyboard focus. */
+  .mk-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 0% 1px;
+    transition: background-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .mk-underline:hover,
+  .mk-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .mk-card {
+    background: var(--mk-surface);
+    border: 1px solid var(--mk-hairline);
+    border-radius: var(--radius-card);
+    transition: border-color 260ms ease-out;
+  }
+  .mk-card:hover {
+    border-color: color-mix(in srgb, var(--mk-ink) 38%, var(--mk-hairline));
+  }
+
+  /* Neutral stand-in until the client's real shop photography arrives. */
+  .mk-photo {
+    background-color: var(--mk-placeholder);
+    color: var(--mk-placeholder-ink);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--mk-placeholder-ink) 7%, transparent) 14px 15px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
